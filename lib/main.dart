@@ -1,20 +1,21 @@
+// ignore_for_file: unused_local_variable
+import 'package:fashion_app1/home_page.dart';
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(child: Text("Welcome to 30 days of flutter")),
-      ),
-    );
+    return MaterialApp(home: HomePage());
   }
 }
+
+// // ignore_for_file: unused_local_variable
+// import 'package:fashion_app1/home_page.dart';
 // import 'package:flutter/material.dart';
 
 // void main() {
@@ -22,16 +23,13 @@ class MyApp extends StatelessWidget {
 // }
 
 // class MyApp extends StatelessWidget {
-//   const MyApp({super.key});  // <-- fixed here
+//   const MyApp({super.key});
 
 //   @override
 //   Widget build(BuildContext context) {
 //     return const MaterialApp(
-//       home: Scaffold(     // Added Scaffold for proper app structure
-//         body: Center(
-//           child: Text("Welcome to 30 days of Flutter"),
-//         ),
-//       ),
+//       debugShowCheckedModeBanner: false, // optional
+//       home: HomePage(),
 //     );
 //   }
 // }
