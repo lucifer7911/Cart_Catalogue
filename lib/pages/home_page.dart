@@ -11,7 +11,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Home Page")),
+      appBar: AppBar(title: const Text("Catalog Page")),
 
       body: Center(child: Text("Welcome to $days days of Flutter by $name")),
       drawer: Drawer(),

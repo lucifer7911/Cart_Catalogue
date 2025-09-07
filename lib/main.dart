@@ -1,5 +1,6 @@
 // ignore_for_file: unused_local_variable
-import 'package:fashion_app1/home_page.dart';
+import 'package:fashion_app1/pages/home_page.dart';
+import 'package:fashion_app1/pages/login_page.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -10,7 +11,21 @@ class MyApp extends StatelessWidget {
   const MyApp({super.key});
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: HomePage());
+    var materialApp = MaterialApp(
+      themeMode: ThemeMode.dark,
+      theme: ThemeData(primaryColor: Colors.deepPurple),
+      darkTheme: ThemeData(
+        primarySwatch: Colors.green,
+        brightness: Brightness.light,
+      ),
+      initialRoute: "/Login",
+      routes: {
+        "/": (context) => LoginPage(),
+        "/home": (context) => HomePage(),
+        "/Login": (context) => LoginPage(),
+      },
+    );
+    return materialApp;
   }
 }
 
