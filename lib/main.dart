@@ -1,6 +1,6 @@
-// ignore_for_file: unused_local_variable
 import 'package:fashion_app1/pages/home_page.dart';
 import 'package:fashion_app1/pages/login_page.dart';
+import 'package:fashion_app1/utils/routes.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -21,9 +21,10 @@ class MyApp extends StatelessWidget {
       initialRoute: "/Login",
       routes: {
         "/": (context) => LoginPage(),
-        "/home": (context) => HomePage(),
+        MyRoutes.homeRoute: (context) => HomePage(),
         "/Login": (context) => LoginPage(),
       },
+      // debugShowCheckedModeBanner: false,
     );
     return materialApp;
   }
