@@ -10,6 +10,9 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  String name = "";
+  // ignore: non_constant_identifier_names
+  bool Changedbutton = false;
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -38,6 +41,10 @@ class _LoginPageState extends State<LoginPage> {
                       hint: Text("Enter UserName"),
                       labelText: ("UserName"),
                     ),
+                    onChanged: (value) {
+                      name = value;
+                      setState(() {});
+                    },
                   ),
                   TextFormField(
                     obscureText: true,
@@ -46,14 +53,42 @@ class _LoginPageState extends State<LoginPage> {
                       labelText: ("Password"),
                     ),
                   ),
+
                   SizedBox(height: 40.0),
-                  ElevatedButton(
-                    onPressed: () {
-                      Navigator.pushNamed(context, MyRoutes.homeRoute);
+                  InkWell(
+                    onTap: () {
+                      Changedbutton = true;
                     },
-                    style: TextButton.styleFrom(minimumSize: Size(150, 40)),
-                    child: Text("Login"),
+                    // Navigator.pushNamed(context, MyRoutes.homeRoute);
+                    child: AnimatedContainer(
+                      duration: Duration(seconds: 1),
+                      width: Changedbutton ? 50 : 150,
+                      height: 50,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: Colors.purple,
+                        borderRadius: BorderRadius.circular(
+                          Changedbutton ? 20 : 8,
+                        ),
+                      ),
+                      child: Text(
+                        "Login",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 18,
+                        ),
+                      ),
+                    ),
                   ),
+
+                  // ElevatedButton(
+                  //   onPressed: () {
+                  //     Navigator.pushNamed(context, MyRoutes.homeRoute);
+                  //   },
+                  //   style: TextButton.styleFrom(minimumSize: Size(150, 40)),
+                  //   child: Text("Login"),
+                  // ),
                 ],
               ),
             ),
