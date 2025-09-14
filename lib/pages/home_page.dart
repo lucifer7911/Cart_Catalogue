@@ -1,22 +1,25 @@
-// ignore_for_file: must_be_immutable
-
 import 'package:fashion_app1/widgets/drawer.dart';
+import 'package:flutter/material.dart';
+import 'package:fashion_app1/models/catalogue.dart';
 // ignore: unused_import
 import 'package:fashion_app1/widgets/my_drawer.dart';
-import 'package:flutter/material.dart';
 
 class HomePage extends StatelessWidget {
-  String name = "Kaustubh";
-  int days = 30;
-
-  HomePage({super.key});
+  const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final products = CatalogueModel.products;
+
     return Scaffold(
-      appBar: AppBar(title: const Text("Catalog Page"), elevation: 0),
-      body: Center(
-        child: Container(
+      appBar: AppBar(
+        title: const Text(
+          "Catalog",
+          style: TextStyle(color: Colors.black87, fontWeight: FontWeight.bold),
+        ),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        flexibleSpace: Container(
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [Colors.purple.shade50, Colors.purple.shade100],
@@ -24,26 +27,49 @@ class HomePage extends StatelessWidget {
               end: Alignment.bottomCenter,
             ),
           ),
-          child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  "Welcome to $days days of Flutter",
-                  style: const TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black87,
-                  ),
-                ),
-                Text(
-                  "by $name",
-                  style: TextStyle(fontSize: 18, color: Colors.purple.shade700),
-                ),
-              ],
-            ),
-          ),
         ),
+      ),
+      body: ListView.builder(
+        padding: const EdgeInsets.all(12),
+        itemCount: products.length,
+        itemBuilder: (context, index) {
+          final item = products[index];
+          return Card(
+            margin: const EdgeInsets.symmetric(vertical: 8),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+            elevation: 2,
+            child: ListTile(
+              contentPadding: const EdgeInsets.all(12),
+              leading: ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.network(
+                  item.image,
+                  width: 70,
+                  height: 70,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              title: Text(
+                item.name,
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                ),
+              ),
+              subtitle: Text(item.desc, style: TextStyle(color: Colors.grey)),
+              trailing: Text(
+                "\$${item.price}",
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.deepPurple,
+                  fontSize: 16,
+                ),
+              ),
+            ),
+          );
+        },
       ),
       drawer: const MyDrawer(),
     );
