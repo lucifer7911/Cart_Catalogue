@@ -11,8 +11,8 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageState extends State<LoginPage> {
   String name = "";
-  // ignore: non_constant_identifier_names
-  bool Changedbutton = false;
+  bool changedButton = false;
+
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -20,7 +20,10 @@ class _LoginPageState extends State<LoginPage> {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            Image.asset("assets/image.png", fit: BoxFit.cover),
+            Image.asset(
+              "assets/Online_Registration_illustration_vector_concept_generated.png",
+              fit: BoxFit.cover,
+            ),
             Text(
               "Welcome",
               style: GoogleFonts.lato(
@@ -38,8 +41,8 @@ class _LoginPageState extends State<LoginPage> {
                 children: [
                   TextFormField(
                     decoration: InputDecoration(
-                      hint: Text("Enter UserName"),
-                      labelText: ("UserName"),
+                      hintText: "Enter Username",
+                      labelText: "Username",
                     ),
                     onChanged: (value) {
                       name = value;
@@ -49,46 +52,51 @@ class _LoginPageState extends State<LoginPage> {
                   TextFormField(
                     obscureText: true,
                     decoration: InputDecoration(
-                      hint: Text("Enter Password"),
-                      labelText: ("Password"),
+                      hintText: "Enter Password",
+                      labelText: "Password",
                     ),
                   ),
-
                   SizedBox(height: 40.0),
-                  InkWell(
-                    onTap: () {
-                      Changedbutton = true;
-                    },
-                    // Navigator.pushNamed(context, MyRoutes.homeRoute);
-                    child: AnimatedContainer(
-                      duration: Duration(seconds: 1),
-                      width: Changedbutton ? 50 : 150,
-                      height: 50,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: Colors.purple,
-                        borderRadius: BorderRadius.circular(
-                          Changedbutton ? 20 : 8,
-                        ),
+
+                  Material(
+                    color: const Color.fromARGB(0, 0, 0, 0),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(
+                        changedButton ? 50 : 8,
                       ),
-                      child: Text(
-                        "Login",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 18,
+                      onTap: () async {
+                        setState(() {
+                          changedButton = true;
+                        });
+
+                        await Future.delayed(Duration(seconds: 1));
+                        // ignore: use_build_context_synchronously
+                        Navigator.pushNamed(context, MyRoutes.homeRoute);
+                      },
+                      child: AnimatedContainer(
+                        duration: Duration(seconds: 1),
+                        width: changedButton ? 50 : 150,
+                        height: 50,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: Colors.purple,
+                          borderRadius: BorderRadius.circular(
+                            changedButton ? 50 : 8,
+                          ),
                         ),
+                        child: changedButton
+                            ? Icon(Icons.done, color: Colors.white)
+                            : Text(
+                                "Login",
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 18,
+                                ),
+                              ),
                       ),
                     ),
                   ),
-
-                  // ElevatedButton(
-                  //   onPressed: () {
-                  //     Navigator.pushNamed(context, MyRoutes.homeRoute);
-                  //   },
-                  //   style: TextButton.styleFrom(minimumSize: Size(150, 40)),
-                  //   child: Text("Login"),
-                  // ),
                 ],
               ),
             ),
