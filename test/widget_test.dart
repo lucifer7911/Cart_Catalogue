@@ -1,30 +1,47 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:fashion_app1/main.dart';
+import 'package:fashion_app1/pages/login_page.dart';
+import 'package:fashion_app1/pages/home_page.dart' hide HomePage;
+import 'package:fashion_app1/pages/cart_page.dart';
+import 'package:fashion_app1/models/catalogue.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('Fashion App Widget Tests', () {
+    testWidgets('LoginPage shows username and password fields', (
+      WidgetTester tester,
+    ) async {
+      await tester.pumpWidget(const MaterialApp(home: LoginPage()));
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+      expect(find.widgetWithText(TextFormField, 'Username'), findsOneWidget);
+      expect(find.widgetWithText(TextFormField, 'Password'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+      expect(find.text('Login'), findsOneWidget);
+    });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    testWidgets('HomePage displays first product banner and grid items', (
+      WidgetTester tester,
+    ) async {
+      await tester.pumpWidget(MaterialApp(home: HomePage()));
+
+      final firstProduct = CatalogueModel.products.first;
+      expect(find.text(firstProduct.name), findsWidgets);
+
+      expect(find.byType(Image), findsWidgets);
+    });
+
+    testWidgets('CartPage shows items and total price', (
+      WidgetTester tester,
+    ) async {
+      await tester.pumpWidget(MaterialApp(home: CartPage()));
+
+      final cartItems = CatalogueModel.products;
+      for (var item in cartItems) {
+        expect(find.text(item.name), findsWidgets);
+        expect(find.text('\$${item.price}'), findsWidgets);
+      }
+
+      expect(find.text('Checkout'), findsOneWidget);
+    });
   });
 }
