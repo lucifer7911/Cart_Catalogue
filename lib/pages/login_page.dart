@@ -20,10 +20,7 @@ class _LoginPageState extends State<LoginPage> {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            Image.asset(
-              "assets/Online_Registration_illustration_vector_concept_generated.png",
-              fit: BoxFit.cover,
-            ),
+            Image.asset('assets/login_page.png', fit: BoxFit.cover),
             Text(
               "Welcome",
               style: GoogleFonts.lato(
@@ -57,7 +54,6 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                   ),
                   SizedBox(height: 40.0),
-
                   Material(
                     color: const Color.fromARGB(0, 0, 0, 0),
                     child: InkWell(
