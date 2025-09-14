@@ -14,9 +14,9 @@ class _MyDrawerState extends State<MyDrawer> {
   final String imageUrl =
       "https://media.licdn.com/dms/image/v2/D4E03AQGlUvdQg5nR9Q/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1728576644828?e=1760572800&v=beta&t=OiznCfGk5bZrMZt-U-hG_z_AgwrFrTMjUrCUHFEYgnU";
 
-  // 🔗 Social Links
-  final String linkedIn = "https://www.linkedin.com/in/kaustubhtrivedi79";
-  final String github = "https://github.com/kaustubhtrivedi79";
+  final String linkedIn =
+      "https://www.linkedin.com/in/kaustubh-trivedi-90b524289/";
+  final String github = "https://github.com/lucifer7911";
 
   Future<void> _launchURL(String url) async {
     if (await canLaunchUrl(Uri.parse(url))) {
@@ -58,7 +58,6 @@ class _MyDrawerState extends State<MyDrawer> {
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        // ignore: deprecated_member_use
                         color: Colors.purple.withOpacity(0.5),
                         blurRadius: 15,
                         spreadRadius: 5,
@@ -82,7 +81,6 @@ class _MyDrawerState extends State<MyDrawer> {
             ),
             const Divider(),
 
-            // 🌙 Dark Mode Toggle
             SwitchListTile(
               secondary: const Icon(Icons.dark_mode),
               title: const Text("Dark Mode"),
@@ -95,7 +93,6 @@ class _MyDrawerState extends State<MyDrawer> {
             ),
             const Divider(),
 
-            // 🔗 Social Links
             ListTile(
               leading: const Icon(Icons.link),
               title: const Text("LinkedIn"),

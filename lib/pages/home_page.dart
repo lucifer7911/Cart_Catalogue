@@ -1,11 +1,13 @@
 import 'package:fashion_app1/widgets/drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:fashion_app1/models/catalogue.dart';
-import 'package:fashion_app1/widgets/my_drawer.dart';
+import 'package:fashion_app1/models/cart_model.dart';
 import 'package:fashion_app1/pages/product_details.dart';
+import 'package:fashion_app1/widgets/my_drawer.dart';
+import 'package:fashion_app1/utils/routes.dart';
 
 class HomePage extends StatelessWidget {
-  HomePage({super.key});
+  const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -15,8 +17,16 @@ class HomePage extends StatelessWidget {
       drawer: const MyDrawer(),
       appBar: AppBar(
         title: const Text("Catalogue"),
-        backgroundColor: Colors.transparent,
+        backgroundColor: const Color.fromARGB(0, 28, 27, 27),
         elevation: 0,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.shopping_cart),
+            onPressed: () {
+              Navigator.pushNamed(context, MyRoutes.cartRoute);
+            },
+          ),
+        ],
       ),
       body: Container(
         decoration: BoxDecoration(
@@ -42,16 +52,16 @@ class HomePage extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => ProductDetails(product: item),
+                    builder: (_) => ProductDetails(product: item),
                   ),
                 );
               },
               child: Card(
-                color: Colors.grey.shade50, // Dark card
+                color: Colors.grey.shade50,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
-                elevation: 2,
+                elevation: 3,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -76,8 +86,7 @@ class HomePage extends StatelessWidget {
                             style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 16,
-                              color: Colors
-                                  .white, // Text color for dark background
+                              color: Colors.white,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -86,9 +95,7 @@ class HomePage extends StatelessWidget {
                           Text(
                             item.desc,
                             style: TextStyle(
-                              color: Colors
-                                  .grey
-                                  .shade400, // Lighter text for dark background
+                              color: Colors.grey.shade400,
                               fontSize: 12,
                             ),
                             maxLines: 2,
@@ -100,8 +107,7 @@ class HomePage extends StatelessWidget {
                             style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 14,
-                              color:
-                                  Colors.deepPurpleAccent, // Price stands out
+                              color: Colors.deepPurpleAccent,
                             ),
                           ),
                         ],

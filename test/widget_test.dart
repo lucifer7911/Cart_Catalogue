@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fashion_app1/main.dart';
 import 'package:fashion_app1/pages/login_page.dart';
-import 'package:fashion_app1/pages/home_page.dart' hide HomePage;
+import 'package:fashion_app1/pages/home_page.dart';
 import 'package:fashion_app1/pages/cart_page.dart';
 import 'package:fashion_app1/models/catalogue.dart';
 
-void main() {
+Future<void> main() async {
   group('Fashion App Widget Tests', () {
     testWidgets('LoginPage shows username and password fields', (
       WidgetTester tester,

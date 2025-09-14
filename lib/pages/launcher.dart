@@ -18,6 +18,7 @@ class _LauncherPageState extends State<LauncherPage> {
   // Navigate after delay
   _navigateToLogin() async {
     await Future.delayed(const Duration(seconds: 3)); // splash duration
+    // ignore: use_build_context_synchronously
     Navigator.pushReplacementNamed(context, MyRoutes.loginRoute);
   }
 
