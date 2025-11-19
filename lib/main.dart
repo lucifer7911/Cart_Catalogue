@@ -18,10 +18,14 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData.light(),
       darkTheme: ThemeData.dark(),
-      initialRoute: MyRoutes.homeRoute,
+
+      initialRoute: MyRoutes.loginRoute,
+
       routes: {
-        MyRoutes.homeRoute: (context) => const HomePage(),
         MyRoutes.loginRoute: (context) => const LoginPage(),
+
+        MyRoutes.homeRoute: (context) => const HomePage(),
+
         MyRoutes.cartRoute: (context) => const CartPage(),
       },
     );
